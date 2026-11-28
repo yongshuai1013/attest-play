@@ -28,6 +28,13 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    packaging {
+        resources {
+            // BouncyCastle jars carry multi-release OSGi manifests that collide.
+            excludes += "META-INF/versions/**"
+        }
+    }
 }
 
 dependencies {
